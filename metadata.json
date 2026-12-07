@@ -1,0 +1,6 @@
+{
+  "name": "Frocks Studio",
+  "description": "Offline-first bilingual (Indonesian & English) Android video editor with multi-track timeline, motion graphics keyframes, VFX, color grading, and MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

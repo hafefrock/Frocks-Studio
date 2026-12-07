@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0d13">
+<title>FROCKS STUDIO — Workspace Prototype</title>
+<style>
+:root{--bg:#0b0d13;--panel:#121620;--panel2:#181e2a;--line:#272f3d;--muted:#8993a5;--text:#eef2fa;--cyan:#43d9e8;--violet:#9b83ff;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 Inter,system-ui,Arial;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer} .app{height:100dvh;display:flex;flex-direction:column;max-width:1100px;margin:auto;background:#0d1017}
+.top{height:52px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:#10141d}
+.brand{font-weight:850;letter-spacing:.5px;font-size:13px}.brand b{color:var(--cyan)}.project{margin-left:auto;color:#cbd3e2;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:35%}
+.icon{width:34px;height:34px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:#dce4f3;font-size:16px}.export{background:linear-gradient(120deg,#4bdae7,#9c82ff);color:#081016;font-weight:800;padding:9px 13px;border-radius:10px;font-size:12px}
+.preview-wrap{padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}
+.preview-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}
+.preview{flex:1;min-height:130px;max-height:42vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#263145,#111722 65%,#0b0e15);border:1px solid #252d3a;border-radius:13px;position:relative;overflow:hidden}
+.frame{width:min(64%,260px);aspect-ratio:9/16;max-height:100%;border:1px solid #63718a;border-radius:4px;background:linear-gradient(155deg,#273d58,#182333 45%,#6b3b5b);position:relative;overflow:hidden;box-shadow:0 12px 38px #0008}
+.frame:before{content:"";position:absolute;width:60%;height:35%;left:20%;top:23%;border-radius:50% 50% 18% 18%;background:linear-gradient(130deg,#f6c66e,#d97763);filter:drop-shadow(0 8px 8px #0008)}
+.frame:after{content:"FROCKS";position:absolute;bottom:13%;width:100%;text-align:center;font-weight:900;letter-spacing:3px;font-size:clamp(15px,4vw,24px);color:white;text-shadow:0 2px 8px #000}
+.safe{position:absolute;inset:8%;border:1px dashed #ffffff55}.preview-controls{display:flex;align-items:center;justify-content:center;gap:18px}.play{width:38px;height:38px;border-radius:50%;background:var(--cyan);color:#071116;font-size:16px;font-weight:900}
+.time{font-variant-numeric:tabular-nums;color:#c8d1e0;font-size:11px}
+.toolstrip{flex:none;display:flex;gap:7px;overflow-x:auto;padding:9px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none;background:#10141c}
+.toolstrip::-webkit-scrollbar{display:none}.tool{min-width:62px;padding:7px 9px;border-radius:10px;background:transparent;color:#aab4c5;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.tool span{font-size:17px}.tool.active{background:#19303a;color:var(--cyan);outline:1px solid #245461}
+.timeline-area{height:31vh;min-height:205px;max-height:300px;flex:none;background:#0f131b;display:flex;flex-direction:column}
+.timeline-top{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.timeline-top strong{color:#e7edf7}.timeline-top .spacer{flex:1}.smallbtn{background:#202838;padding:6px 9px;border-radius:7px;color:#cbd5e7}
+.ruler{height:25px;display:flex;align-items:end;padding-left:72px;position:relative;color:#7f8ba0;font-size:9px;border-bottom:1px solid #222a37}
+.ruler div{flex:1;border-left:1px solid #303949;height:11px;padding-left:4px}
+.tracks{position:relative;overflow:auto;flex:1;padding-bottom:7px}
+.track{height:43px;display:flex;align-items:center;border-bottom:1px solid #1e2632;min-width:560px;position:relative}
+.trackname{width:72px;flex:none;padding-left:10px;color:#aab5c7;font-size:10px}
+.lane{height:29px;position:relative;flex:1;background:repeating-linear-gradient(90deg,transparent 0,transparent 59px,#202938 60px,#202938 61px)}
+.clip{position:absolute;top:2px;height:25px;border-radius:6px;padding:5px 8px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(100deg,#246c7a,#24506b);border:1px solid #3d9ba9;color:#e7fbff;min-width:45px}
+.clip.purple{background:linear-gradient(100deg,#55477e,#3b396a);border-color:#8875d7}.clip.green{background:linear-gradient(100deg,#286c59,#235447);border-color:#4caa88}.clip.selected{outline:2px solid #f3f7ff;outline-offset:1px}
+.playhead{position:absolute;top:0;bottom:0;left:43%;width:1px;background:#f06f88;z-index:5;pointer-events:none}.playhead:before{content:"";position:absolute;top:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #f06f88}
+.bottom{height:35px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#687487;font-size:9px;border-top:1px solid var(--line)}
+.drawer{position:fixed;z-index:10;left:0;right:0;bottom:0;margin:auto;max-width:1100px;background:#171e2a;border:1px solid #344052;border-radius:18px 18px 0 0;box-shadow:0 -18px 60px #000b;transform:translateY(110%);transition:transform .22s ease;padding:12px 15px 22px;max-height:55dvh;overflow:auto}
+.drawer.open{transform:translateY(0)}.handle{width:38px;height:4px;border-radius:9px;background:#566174;margin:0 auto 12px}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.drawer-head strong{font-size:14px}.close{background:#283244;border-radius:8px;padding:6px 10px}.drawer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.option{background:#222c3b;border:1px solid #344154;border-radius:10px;padding:12px 5px;text-align:center;font-size:10px;color:#d4dceb}.option span{display:block;font-size:20px;margin-bottom:5px}.props{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:13px 0;color:#b9c4d5;font-size:11px}.props input{grid-column:1/-1;width:100%;accent-color:var(--cyan)}.toast{position:fixed;bottom:40%;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#eafaff;color:#0c1820;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:700;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}.preview-wrap{padding-left:24px;padding-right:24px}.preview{max-height:48vh}.timeline-area{height:270px}.drawer{left:50%;right:auto;width:min(540px,100%);transform:translate(-50%,110%);border-radius:18px}.drawer.open{transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand">✦ <b>FROCKS</b> STUDIO</div>
+ <button class="icon" aria-label="Kembali" onclick="toast('Daftar proyek')">‹</button>
+ <div class="project">Untitled Project • 1080 × 1920</div>
+ <button class="icon" onclick="toast('Undo')">↶</button><button class="icon" onclick="toast('Redo')">↷</button>
+ <button class="export" onclick="openDrawer('Export')">EXPORT ↗</button>
+</header>
+<section class="preview-wrap">
+ <div class="preview-head"><span>PREVIEW CANVAS</span><span>FIT ▾ &nbsp; 00:00:08:12</span></div>
+ <div class="preview"><div class="frame"><div class="safe"></div></div></div>
+ <div class="preview-controls"><span class="time">00:00:08:12</span><button class="icon" onclick="toast('Frame sebelumnya')">|◀</button><button class="play" id="play" onclick="togglePlay()">▶</button><button class="icon" onclick="toast('Frame berikutnya')">▶|</button><span class="time">00:00:30:00</span></div>
+</section>
+<nav class="toolstrip" id="tools">
+ <button class="tool active" data-tool="Media" onclick="openDrawer('Media',this)"><span>▧</span>Media</button>
+ <button class="tool" data-tool="Audio" onclick="openDrawer('Audio',this)"><span>♫</span>Audio</button>
+ <button class="tool" data-tool="Text" onclick="openDrawer('Text',this)"><span>T</span>Text</button>
+ <button class="tool" data-tool="Effects" onclick="openDrawer('Effects',this)"><span>✧</span>Effects</button>
+ <button class="tool" data-tool="Transitions" onclick="openDrawer('Transitions',this)"><span>◈</span>Trans.</button>
+ <button class="tool" data-tool="Keyframes" onclick="openDrawer('Keyframes',this)"><span>◇</span>Keyframes</button>
+ <button class="tool" data-tool="Color" onclick="openDrawer('Color',this)"><span>◉</span>Color</button>
+ <button class="tool" data-tool="Mask" onclick="openDrawer('Mask',this)"><span>▱</span>Mask</button>
+ <button class="tool" data-tool="VFX" onclick="openDrawer('VFX',this)"><span>✺</span>VFX</button>
+</nav>
+<section class="timeline-area">
+ <div class="timeline-top"><strong>TIMELINE</strong><span>30.0s</span><span class="spacer"></span><button class="smallbtn" onclick="addTrack()">＋ Track</button><button class="smallbtn" onclick="toast('Timeline diperbesar')">＋</button></div>
+ <div class="ruler"><div>00:00</div><div>00:05</div><div>00:10</div><div>00:15</div><div>00:20</div><div>00:25</div></div>
+ <div class="tracks" id="tracks">
+  <div class="playhead"></div>
+  <div class="track"><div class="trackname">▣ Video 1</div><div class="lane"><div class="clip selected" style="left:1%;width:38%" onclick="selectClip(this)">Intro_Frocks.mp4</div><div class="clip" style="left:40%;width:30%" onclick="selectClip(this)">Scene_02.mp4</div><div class="clip" style="left:71%;width:25%" onclick="selectClip(this)">Outro.mp4</div></div></div>
+  <div class="track"><div class="trackname">T Text</div><div class="lane"><div class="clip purple" style="left:8%;width:25%" onclick="selectClip(this)">Judul utama</div><div class="clip purple" style="left:43%;width:20%" onclick="selectClip(this)">Subtitle</div></div></div>
+  <div class="track"><div class="trackname">♫ Audio</div><div class="lane"><div class="clip green" style="left:1%;width:94%" onclick="selectClip(this)">Narration_Frocks.wav</div></div></div>
+  <div class="track"><div class="trackname">✧ FX</div><div class="lane"><div class="clip purple" style="left:18%;width:18%" onclick="selectClip(this)">Glow + Blur</div></div></div>
+ </div>
+</section>
+<footer class="bottom"><span>FROCKS STUDIO • CREATE BEYOND LIMITS.</span><span>Autosaved · 30 FPS</span></footer>
+</div>
+<div class="drawer" id="drawer"><div class="handle"></div><div class="drawer-head"><strong id="drawerTitle">Media</strong><button class="close" onclick="closeDrawer()">Tutup ✕</button></div><div id="drawerContent"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let playing=false,trackCount=4;
+const presets={
+ Media:[['▧','Import video'],['▧','Import image'],['▤','Stock media'],['▣','Overlay']],
+ Audio:[['♫','Import audio'],['〰','Voiceover'],['▥','Sound effects'],['◖','Extract audio']],
+ Text:[['T','Add text'],['Aa','Font'],['▤','Auto captions'],['✧','Text template']],
+ Effects:[['✧','Video effects'],['◌','Blur'],['☼','Glow'],['▦','Distortion']],
+ Transitions:[['◈','Dissolve'],['◫','Slide'],['◉','Zoom'],['✦','Light leak']],
+ Keyframes:[['◇','Add keyframe'],['⌁','Easing'],['∿','Graph editor'],['↔','Motion path']],
+ Color:[['◉','Basic adjust'],['◍','HSL'],['▥','Curves'],['▦','LUT']],
+ Mask:[['◯','Circle mask'],['▱','Linear mask'],['✎','Draw mask'],['↔','Feather']],
+ VFX:[['✺','Particles'],['⚡','Light streak'],['▧','Chroma key'],['◉','Compositing']],
+ Export:[['MP4','H.264 MP4'],['4K','Resolution'],['30','Frame rate'],['♫','Audio mix']]
+};
+function openDrawer(name,el){if(el){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+ document.getElementById('drawerTitle').textContent=name;
+ const items=presets[name]||presets.Media;
+ document.getElementById('drawerContent').innerHTML='<div class="drawer-grid">'+items.map((x,i)=>`<button class="option" onclick="chooseOption('${x[1]}')"><span>${x[0]}</span>${x[1]}</button>`).join('')+'</div>'+
+ (['Effects','VFX','Color','Keyframes','Mask'].includes(name)?`<div class="props"><span>Intensity / Amount</span><b id="val">65%</b><input type="range" min="0" max="100" value="65" oninput="document.getElementById('val').textContent=this.value+'%'"></div>`:'');
+ document.getElementById('drawer').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function chooseOption(v){toast(v+' dipilih');if(v==='Import video'||v==='Import image'||v==='Import audio'){toast('Demo: pemilih file akan dibuka di aplikasi native')}}
+function togglePlay(){playing=!playing;document.getElementById('play').textContent=playing?'Ⅱ':'▶';toast(playing?'Preview berjalan':'Preview dijeda')}
+function selectClip(el){document.querySelectorAll('.clip').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');toast('Dipilih: '+el.textContent)}
+function addTrack(){trackCount++;const row=document.createElement('div');row.className='track';row.innerHTML=`<div class="trackname">＋ Track ${trackCount}</div><div class="lane"></div>`;document.getElementById('tracks').appendChild(row);toast('Track baru ditambahkan')}
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1700)}
+</script>
+</body></html>

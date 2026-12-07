@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Frocks Studio</string>
+    <string name="tagline">Create Beyond Limits.</string>
+    <string name="share_video_title">Share Exported Video</string>
+</resources>
